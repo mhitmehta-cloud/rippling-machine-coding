@@ -9,11 +9,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(StudentServiceException.class)
-    public ResponseEntity<ErrorResponse> handleStudentService(StudentServiceException ex) {
+    @ExceptionHandler(QuestionServiceException.class)
+    public ResponseEntity<ErrorResponse> handleQuestionService(QuestionServiceException ex) {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ErrorResponse("STUDENT_SERVICE_FAILED", ex.getMessage()));
+                .body(new ErrorResponse("QUESTION_SERVICE_FAILED", ex.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
